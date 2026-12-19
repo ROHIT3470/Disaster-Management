@@ -23,6 +23,7 @@ import {
 } from "../utils/audioAlert";
 
 import { useToast } from "../context/ToastContext";
+import { createAlert } from "../services/api";
 
 // ============================================================
 // CONFIGURATION
@@ -387,7 +388,22 @@ function SOSModal({
       playEmergencySiren(5);
 
       dispatchTimeoutRef.current =
-        setTimeout(() => {
+        setTimeout(async () => {
+          try {
+            const target = TARGETS.find((item) => item.value === broadcastTarget) || TARGETS[0];
+
+            await createAlert({
+              type: "System",
+              level: "Critical",
+              location: target.location,
+              message: customAdvisory.trim(),
+              active: true,
+              expiresAt: new Date(Date.now() + 24 * 60 * 60 * 1000),
+            });
+          } catch (error) {
+            console.error("Failed to persist emergency broadcast:", error);
+          }
+
           setBroadcasting(false);
           setDispatched(true);
 

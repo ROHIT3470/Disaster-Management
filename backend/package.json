@@ -8,19 +8,19 @@
     "seed": "node scripts/seed.js"
   },
   "dependencies": {
-    "@google/genai": "^2.23.0",
+    "@google/genai": "^2.32.0",
     "bcryptjs": "^3.0.3",
     "cors": "^2.8.5",
     "dotenv": "^17.4.2",
-    "express": "^5.2.1",
+    "express": "^5.3.0",
     "express-rate-limit": "^7.5.0",
     "helmet": "^8.0.0",
     "jsonwebtoken": "^9.0.2",
-    "mongoose": "^9.9.4",
-    "morgan": "^1.10.0",
-    "nodemailer": "^10.0.10"
+    "mongoose": "^9.13.6",
+    "morgan": "^1.12.1",
+    "nodemailer": "^10.6.8"
   },
   "devDependencies": {
-    "nodemon": "^3.1.14"
+    "nodemon": "^3.1.11"
   }
 }

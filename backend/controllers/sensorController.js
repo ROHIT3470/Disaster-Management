@@ -8,6 +8,12 @@ export async function getSensors(req, res) {
 }
 
 export async function createSensor(req, res) {
+  if (!req.body.sensorId || !req.body.location || !req.body.type || req.body.value === undefined || !req.body.unit) {
+    return res.status(400).json({
+      message: "sensorId, location, type, value and unit are required",
+    });
+  }
+
   const sensor = await Sensor.create({
     ...req.body,
     value: normalizeSensorValue(req.body.value),
