@@ -599,6 +599,33 @@ function Dashboard() {
 
   return (
     <div className="dashboard-page animate-fade-in">
+      <header className="dashboard-page-heading">
+        <div className="dashboard-heading-copy">
+          <span>Command overview</span>
+          <h1>Situation Dashboard</h1>
+          <p>
+            Live multi-hazard telemetry for the monitored region
+          </p>
+        </div>
+
+        <div className="dashboard-heading-meta">
+          <span className="dashboard-heading-date">
+            {new Intl.DateTimeFormat([], {
+              weekday: "short",
+              month: "short",
+              day: "numeric",
+            }).format(new Date())}
+          </span>
+
+          <span
+            className={`dashboard-heading-status ${dashboardStatus.className}`}
+          >
+            <StatusIcon size={13} />
+            {dashboardStatus.label}
+          </span>
+        </div>
+      </header>
+
       {/* ========================================================
           COMMAND STATUS STRIP
           ======================================================== */}
