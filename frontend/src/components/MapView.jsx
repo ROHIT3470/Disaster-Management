@@ -28,6 +28,7 @@ import {
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import "../styles/MapView.css";
+import API from "../services/api";
 
 /* ============================================================
    MAP CONFIGURATION
@@ -688,14 +689,12 @@ function MapView({
       const locationId = e.detail;
       setRouteLoading(true);
       try {
-        const response = await fetch("http://localhost:5000/api/route/calculate", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ startId: locationId, destinationId: "SHELTER-1" })
+        const response = await API.post("/route/calculate", {
+          startId: locationId,
+          destinationId: "SHELTER-1",
         });
-        if (response.ok) {
-          const data = await response.json();
-          setEvacuationRoute(data);
+        if (response.data) {
+          setEvacuationRoute(response.data);
         } else {
           setEvacuationRoute(null);
           alert("No safe route available or error fetching route.");

@@ -10,16 +10,16 @@
   },
   "dependencies": {
     "animejs": "^4.5.0",
-    "axios": "^1.20.0",
-    "chart.js": "^4.5.1",
+    "axios": "^1.22.0",
+    "chart.js": "^4.6.3",
     "leaflet": "^1.9.4",
-    "lucide-react": "^1.37.0",
-    "motion": "^13.2.0",
-    "react": "^19.2.8",
+    "lucide-react": "^1.94.0",
+    "motion": "^13.5.1",
+    "react": "^19.3.1",
     "react-chartjs-2": "^5.3.1",
-    "react-dom": "^19.2.8",
+    "react-dom": "^19.3.1",
     "react-leaflet": "^5.0.0",
-    "react-router-dom": "^7.18.3"
+    "react-router-dom": "^7.18.8"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.7.0",
