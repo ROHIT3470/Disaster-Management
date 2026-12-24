@@ -45,6 +45,7 @@ import "./styles/theme-refresh.css";
 import "./styles/prediction.css";
 import "./styles/ai-assistant.css";
 import "./styles/enterprise-polish.css";
+import "./styles/dashboard-refresh.css";
 
 /* ============================================================
    APPLICATION CONFIGURATION
